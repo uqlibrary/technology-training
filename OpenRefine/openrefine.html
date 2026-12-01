@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="UQ Library">
-<meta name="dcterms.date" content="2026-11-30">
+<meta name="dcterms.date" content="2026-12-01">
 
 <title>OpenRefine: clean up and augment data – UQ Library Technology Training</title>
 <style>
@@ -761,7 +761,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 30, 2026</p>
+      <p class="date">December 1, 2026</p>
     </div>
   </div>
   
@@ -773,22 +773,6 @@ window.Quarto = {
 </header>
 
 
-<div class="quarto-embed-nb-cell" data-notebook="/home/runner/work/technology-training/technology-training/OpenRefine/openrefine_banner.qmd" data-notebook-title="Upcoming workshop(s) available!" data-notebook-cellid="7de5cfb2-2599-49e1-88c8-e97ab6fb09d2">
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Upcoming workshop(s) available!
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The next workshop is on <strong><a href="https://studenthub.uq.edu.au/students/events/detail/6474680">tomorrow at 03:00 PM.</a></strong></p>
-<p>Alternatively, <a href="https://web.library.uq.edu.au/study-and-learning-support/training-and-workshops/online-and-person-workshops#keyword=;campus=;weekstart=">check our calendar</a> for future events.</p>
-</div>
-</div>
-</div>
 <section id="openrefine" class="level2">
 <h2 class="anchored" data-anchor-id="openrefine">OpenRefine?</h2>
 <p><a href="https://openrefine.org/">OpenRefine</a> is an open source program self-described as “a power tool for dealing with messy data”.</p>
@@ -829,10 +813,10 @@ window.Quarto = {
 <section id="create-a-project" class="level2">
 <h2 class="anchored" data-anchor-id="create-a-project">Create a project</h2>
 <p>OpenRefine can deal with formats like TSV, CSV, ODS, XLS and XLSX, JSON, RDF, XML and more.</p>
-<p><strong>Exercise 1</strong> – Create a project and import data</p>
+<p>Let’s create a project and import a sample dataset about scientific journal articles:</p>
 <ol type="1">
 <li>In the “Create project” screen that opens when starting OpenRefine, select <code>Web Addresses (URL)</code></li>
-<li>Enter the URL to our data: https://raw.githubusercontent.com/LibraryCarpentry/lc-open-refine/gh-pages/data/doaj-article-sample.csv</li>
+<li>Enter the URL to our data: <code>https://raw.githubusercontent.com/LibraryCarpentry/lc-open-refine/gh-pages/data/doaj-article-sample.csv</code></li>
 <li>Click “Next”</li>
 <li>Click in the <code>Character encoding</code> box and select <code>UTF-8</code></li>
 <li>This screen is also where you can ignore rows, name the project, assign tags…</li>
@@ -880,7 +864,7 @@ window.Quarto = {
 <li>You can <code>invert</code> your selection</li>
 <li>Click <code>reset</code> to deselect all values.</li>
 </ol>
-<p><strong>Exercise 2</strong> – Explore licenses</p>
+<p>Let’s now explore the different licences:</p>
 <blockquote class="blockquote">
 <p>Which licences are used for articles in this dataset? Which one is the most common? How many articles don’t have a licence?</p>
 </blockquote>
@@ -892,26 +876,34 @@ window.Quarto = {
 <li>Close both facets with the “Remove All” button</li>
 </ol>
 <p>There are more facets available, like numeric and timeline facets that produce graphs, or even custom facets for more advanced operations, like facets that return a logical value (“true” or “false”).</p>
-<p><strong>Exercise 3</strong> – Facet by blank</p>
-<p>Find all the publications without a DOI (digital object identifier) with the <code>Facet by blank</code>. How many are there?</p>
+<p>Let’s find all the publications without a DOI (digital object identifier) with the <code>Facet by blank</code>. How many are there?</p>
 <ol type="1">
 <li><code>Facet &gt; Customized facet &gt; Facet by blank</code></li>
 </ol>
 <p>This is more efficient than a text facet, as it will only give two categories: “true” for blank cells, “false” for cells with a value. You could then focus on the blank cells to populate the missing data by hand (an “Edit” button appears when you hover over a cell).</p>
-<blockquote class="blockquote">
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>When you filter your data with facets or text filters, remember that any operation that you carry out will only apply to the matches.</p>
-</blockquote>
+</div>
+</div>
 </section>
 </section>
 <section id="amending-data" class="level2">
 <h2 class="anchored" data-anchor-id="amending-data">Amending data</h2>
 <p>Using a text facet, you can edit values for a whole subset in one action with the <code>edit</code> option. This is very useful for fixing small typos or variations in spelling.</p>
-<p><strong>Exercise 4</strong> – Correct values</p>
-<p>Use a text facet on the <code>Language</code> column to replace <code>English</code> values with the language code <code>EN</code>.</p>
+<p>Use a text facet on the <code>Language</code> column to fix an inconsistency:</p>
 <ol type="1">
 <li><code>Facet &gt; Text facet</code></li>
 <li>Hover over the term <code>English</code> and click <code>edit</code></li>
-<li>Replace it with <code>EN</code> and click <code>Apply</code></li>
+<li>Replace it with the language code <code>EN</code> and click <code>Apply</code></li>
 </ol>
 <p>All the occurrences of <code>English</code> are replaced by <code>EN</code>, and the facet auto-updates to only show the remaining values.</p>
 </section>
@@ -921,7 +913,6 @@ window.Quarto = {
 <p>How do I deal with cells that contain multiple values?</p>
 </blockquote>
 <p>Author names are currently separated with the pipe symbol <code>|</code>. We can use the <code>Split multi-valued cells</code> function to put them in their own cells.</p>
-<p><strong>Exercise 5</strong> – Split multi-valued cells</p>
 <ol type="1">
 <li>Open the drop-down menu for the <code>Authors</code> column</li>
 <li>Select <code>Edit cells</code> &gt; <code>Split multi-valued cells</code></li>
@@ -930,11 +921,19 @@ window.Quarto = {
 </ol>
 <p>Note that we now have a lot more rows, and that they are still numbered sequentially.</p>
 <p>How would we join data from several cells together, for example after cleaning the data up? We can do the opposite operation, with <code>Edit cells</code> &gt; <code>Join multi-valued cells</code>, and deciding which character we want to use to separate values.</p>
-<blockquote class="blockquote">
-<p>Make sure you choose the right delimiter for the kind of data you deal with!</p>
-</blockquote>
-<p><strong>Exercise 6</strong> – Practise splitting and joining</p>
-<p>How would you split and then join again the data in the <code>Subjects</code> column?</p>
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Make sure you choose the right delimiter for the kind of data you deal with! If you join data with using a delimiter character that’s already present, it will be tricky to do the opposite operation.</p>
+</div>
+</div>
 </section>
 <section id="view-modes" class="level2">
 <h2 class="anchored" data-anchor-id="view-modes">View modes</h2>
@@ -950,7 +949,7 @@ window.Quarto = {
 <p>Fixing variations by hand like we did for the languages works fine for small numbers of values, but if there are hundreds or more, it becomes very impractical.</p>
 <p>The <strong>Cluster</strong> function uses an algorithm to group together similar, but inconsistent values in a given column and lets you merge these inconsistent values into a single value you choose.</p>
 <p>This is very effective where you have data with minor variations in values, e.g.&nbsp;names of people, organisations, places, classification terms…</p>
-<p><strong>Exercise 7</strong> – clean up the author names</p>
+<p>Let’s clean up the author names:</p>
 <ol type="1">
 <li>Make sure your authors are already split into different rows</li>
 <li>Choose <code>Edit cells &gt; Cluster and edit</code> from the <code>Authors</code> column</li>
@@ -970,7 +969,7 @@ window.Quarto = {
 <p>To do more advanced operations, like splitting data into several columns, standardising a format without losing the original values, or extracting a data type from a string, we need <strong>transformations</strong>.</p>
 <p>Transformations are ways of manipulating data in columns. They are normally written in a special language called <strong>GREL</strong> (General Refine Expression Language).</p>
 <p>Some common transformations are accessible directly in the menus, for example to change the case of the values, or to remove bounding whitespace characters.</p>
-<p><strong>Exercises 8</strong> – Correct publisher data</p>
+<p>Let’s clean the whitespaces in the publisher values:</p>
 <ol type="1">
 <li>Create a text facet on the <code>Publisher</code> column</li>
 <li>Note that in the values there are two that look identical – why does this value appear twice?</li>
@@ -985,10 +984,9 @@ window.Quarto = {
 <li><code>value.function(options)</code></li>
 <li><code>function(value, options)</code></li>
 </ul>
-<p>Either is valid, and which is used is completely down to personal preference. In these notes the first syntax is used, as it is easier to read when writing long commands.</p>
+<p>Either is valid, and which is used is completely down to personal preference. In this manual, the first syntax is used, as it is easier to read when writing long commands.</p>
 <p>The most simple “transformation” is <code>value</code>, which will keep the data as it is. We need to add extra functions to the command to actually modify the original value.</p>
-<p><strong>Exercise 9</strong> – Put titles into Title Case</p>
-<p>Use Facets and the GREL function <code>toTitlecase()</code> to put some titles in Title Case:</p>
+<p>Let’s use a facet and the GREL function <code>toTitlecase()</code> to fix a publisher’s problematic title formatting:</p>
 <ol type="1">
 <li>Facet by <code>Publisher</code></li>
 <li>Select “Akshantala Enterprises” and “Society of Pharmaceutical Technocrats” (To select multiple values in the facet, use the “include” link that appears to the right of the facet.)</li>
@@ -1000,9 +998,6 @@ window.Quarto = {
 <li>Click “OK”</li>
 </ol>
 <p>Note that this transformation is also available in the <code>Common transforms</code>.</p>
-<blockquote class="blockquote">
-<p>Back in the Transform dialog, you can now see a history of transformations, and save your favourite ones by clicking on the star next to them. The <code>Help</code> tab is also a helpful reference.</p>
-</blockquote>
 </section>
 <section id="undo-and-redo-actions" class="level3">
 <h3 class="anchored" data-anchor-id="undo-and-redo-actions">Undo and redo actions</h3>
@@ -1024,7 +1019,7 @@ window.Quarto = {
 <li>Array</li>
 </ul>
 <p><strong>Date and numbers</strong>: we currently have a <code>Date</code> column where the data is represented as a string. If we wanted to sort according to this data, it would not end up chronological. We therefore need to convert the values to a date data type for OpenRefine to interpret them properly.</p>
-<p><strong>Exercise 10</strong> – Reformat the date</p>
+<p>Let’s reformat the date for readability:</p>
 <ol type="1">
 <li>Make sure you remove all Facets and Filters</li>
 <li>On the <code>Date</code> column, use the drop-down menu to select <code>Edit cells &gt; Common transforms &gt; To date</code></li>
@@ -1034,6 +1029,19 @@ window.Quarto = {
 <li>In the ‘Expression’ box, type the GREL expression <code>value.toString("dd MMMM yyyy")</code></li>
 </ol>
 <p>Having a column with the proper data type will also allow us to use features like the timeline facet.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Back in the Transform dialog, you can now see a history of transformations, and save your favourite ones by clicking on the star next to them. The <code>Help</code> tab is also a helpful reference.</p>
+</div>
+</div>
 <p><strong>Booleans</strong>: a boolean is a binary value that can either be “true” or “false”. They are often used in GREL expressions, for example:</p>
 <pre><code>value.contains("test")</code></pre>
 <p>… generates a boolean value which depends on whether the cell value contains the string “test” anywhere.</p>
@@ -1060,13 +1068,22 @@ window.Quarto = {
 <pre><code>[“Friday”,”Monday”,”Saturday”,”Sunday”,”Thursday”,”Tuesday”,”Wednesday”]</code></pre>
 <p>You can output a value from an array by specifying its position in the list. To extract the first value of the array created by the <code>split</code> function:</p>
 <pre><code>value.split(",")[0]</code></pre>
-<blockquote class="blockquote">
+<div class="callout callout-style-default callout-caution callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>Many programming languages, like GREL, start indexing at 0, which is why we have to use the 0th position to return the first element of the array.</p>
-</blockquote>
+</div>
+</div>
 <p>If you want to go back to one single string, in order to store the result in cells, you can use the <code>join</code> function:</p>
 <pre><code>value.split(",").sort().join(",")</code></pre>
-<p><strong>Exercise 11</strong> – Reverse author names</p>
-<p>We can focus on the rows that have a comma in their author name:</p>
+<p>Using the same logive, let’s reverse some author names. We can start with focusing on the rows that have a comma in their author name:</p>
 <ol type="1">
 <li>Using the “Authors” column drop-down menu, use a <code>Text filter</code></li>
 <li>Filter for the comma character: “,”.</li>
@@ -1082,20 +1099,31 @@ window.Quarto = {
 <li>In the Preview section, you should be able see this has reversed the array, and joined it back into a string, without any comma</li>
 <li>Click <code>OK</code> to apply your transformation, and notice how your filter shows 0 results, because all commas have been removed in the “Authors” column.</li>
 </ol>
-<blockquote class="blockquote">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>For more elaborate array creation, we can use the <code>match()</code> function along with Regular Expressions. Regular Expressions, or “Regex”, use a syntax to match pretty much any pattern of characters.</p>
-</blockquote>
+</div>
+</div>
 </section>
 </section>
 <section id="reconciliation" class="level2">
 <h2 class="anchored" data-anchor-id="reconciliation">Reconciliation</h2>
-<p>We can associate one of our columns to an external database by using OpenRefine’s reconciliation feature:</p>
-<p><strong>Exercise 12</strong> – Reconcile publisher data against Wikidata</p>
-<ul>
+<p>We can associate one of our columns to an external database by using OpenRefine’s reconciliation feature. Various reconciliation services can be used with OpenRefine, but the default one is <a href="https://www.wikidata.org">Wikidata</a>: a large database of linked data from the Wikimedia Foundation.</p>
+<p>Let’s reconcile the publisher column against a relevant Wikidata entity:</p>
+<ol type="1">
 <li>On the “Publisher” column, select <code>Reconcile &gt; Start reconciling...</code>. The default service listed is Wikidata.</li>
 <li>The tool will automatically try to match the column to a Wikidata type, but we can specify exactly the one we want to use.</li>
-<li>After checking the existing matches, and completing by hand the missing ones, we can add extra data to our project by using <code>Edit column &gt; Add columns for reconciled values</code>. For example, try adding the headquarters location of the publishers into a new column.</li>
-</ul>
+<li>After checking the existing matches, and completing by hand the missing ones, we can add extra data to our project by using <code>Edit column &gt; Add columns for reconciled values</code>. For example, try adding the country of the publishers’ headquarters into a new column.</li>
+<li>We can now facet by country, and keep augmenting our dataset by hopping from entity to entity.</li>
+</ol>
 </section>
 <section id="exporting-the-data-and-saving-a-project" class="level2">
 <h2 class="anchored" data-anchor-id="exporting-the-data-and-saving-a-project">Exporting the data and saving a project</h2>
@@ -1104,64 +1132,64 @@ window.Quarto = {
 </blockquote>
 <p>OpenRefine can <strong>export a transformed dataset</strong> into a variety of formats. You can access the menu with the top-right <code>Export</code> button. The <code>Custom Tabular Exporter</code> offers extra options, like selecting a subset of columns, reordering them, removing headers, selecting a format and uploading as a Google Spreadsheet.</p>
 <p>Your project is <strong>automatically saved every 15 minutes</strong> and can be reopened with <code>Open Project</code> when you next start OpenRefine. However, if you need to share or save a snapshot of your project, you can use <code>Export &gt; Export project</code> to download an archive.</p>
-<blockquote class="blockquote">
-<p>When you quit OpenRefine, make sure you interrupt the OpenRefine process properly with <kbd>Ctrl</kbd> + <kbd>C</kbd> (for both Windows and Linux) or <kbd>Command</kbd> + <kbd>Q</kbd> (for MacOS) in the terminal, to guarantee that your project changes are saved. See the official <a href="https://docs.openrefine.org/manual/running#starting-and-exiting">documentation on starting and exiting OpenRefine</a>.</p>
-</blockquote>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When you quit OpenRefine, make sure you interrupt the OpenRefine process properly with <kbd>Ctrl</kbd> + <kbd>C</kbd> (for both Windows and Linux) or <kbd>Command</kbd> + <kbd>Q</kbd> (for MacOS) in the terminal, to guarantee that your project changes are saved.</p>
+<p>See the official <a href="https://docs.openrefine.org/manual/running#starting-and-exiting">documentation on starting and exiting OpenRefine</a>.</p>
+</div>
+</div>
 </section>
 <section id="useful-links" class="level2">
 <h2 class="anchored" data-anchor-id="useful-links">Useful links</h2>
 <p>OpenRefine learning:</p>
 <ul>
-<li>Full lesson this one is based on: https://librarycarpentry.github.io/lc-open-refine/
+<li><a href="https://librarycarpentry.github.io/lc-open-refine/">Full Carpentries lesson this one is based on</a>
 <ul>
-<li>“Advanced functions” chapter: https://librarycarpentry.github.io/lc-open-refine/13-looking-up-data/index.html</li>
+<li><a href="https://librarycarpentry.github.io/lc-open-refine/13-looking-up-data/index.html">“Advanced functions” chapter</a></li>
 </ul></li>
-<li>Video walk throughs: http://openrefine.org/</li>
-<li>Video tutorial on reconciliation and Wikidata contribution: https://www.youtube.com/watch?v=wfS1qTKFQoI</li>
-<li>Getting started with OpenRefine by Thomas Padilla: http://thomaspadilla.org/dataprep/</li>
-<li>Cleaning Data with OpenRefine by Seth van Hooland, Ruben Verborgh and Max De Wilde: http://programminghistorian.org/lessons/cleaning-data-with-openrefine</li>
-<li>Free your Metadata website: http://freeyourmetadata.org/</li>
-<li>OpenRefine Blog: http://openrefine.org/category/blog.html</li>
-<li>Official OpenRefine documentation:
+<li><a href="https://www.youtube.com/watch?v=wfS1qTKFQoI">Video tutorial on reconciliation and Wikidata contribution</a></li>
+<li><a href="http://thomaspadilla.org/dataprep/">Getting started with OpenRefine</a> by Thomas Padilla</li>
+<li><a href="http://programminghistorian.org/lessons/cleaning-data-with-openrefine">Cleaning Data with OpenRefine</a> by Seth van Hooland, Ruben Verborgh and Max De Wilde</li>
+<li><a href="http://freeyourmetadata.org/">Free your Metadata</a> website</li>
+<li><a href="https://openrefine.org/blog">OpenRefine Blog</a></li>
+<li><a href="https://openrefine.org/docs">Official OpenRefine documentation</a>:
 <ul>
-<li>GREL documentation: https://docs.openrefine.org/manual/expressions#grel-general-refine-expression-language</li>
-<li>Clustering in Depth: https://github.com/OpenRefine/OpenRefine/wiki/Clustering-In-Depth</li>
-<li>A compilation of “OpenRefine recipes”: https://github.com/OpenRefine/OpenRefine/wiki/Recipes</li>
+<li><a href="https://docs.openrefine.org/manual/expressions#grel-general-refine-expression-language">GREL documentation</a></li>
+<li><a href="https://github.com/OpenRefine/OpenRefine/wiki/Clustering-In-Depth">Clustering in Depth</a></li>
+<li><a href="https://github.com/OpenRefine/OpenRefine/wiki/Recipes">A compilation of “OpenRefine recipes”</a></li>
 </ul></li>
 </ul>
 <p>Regular Expressions:</p>
 <ul>
-<li>Understanding Regular Expressions: https://github.com/OpenRefine/OpenRefine/wiki/Understanding-Regular-Expressions</li>
-<li>RegEx + GREL cheatsheet: https://code4libtoronto.github.io/2018-10-12-access/GoogleRefineCheatSheets.pdf</li>
+<li><a href="https://github.com/OpenRefine/OpenRefine/wiki/Understanding-Regular-Expressions">Understanding Regular Expressions</a></li>
+<li><a href="https://code4libtoronto.github.io/2018-10-12-access/GoogleRefineCheatSheets.pdf">RegEx + GREL cheatsheet</a></li>
 </ul>
 <p>Other data sources for reconciliation:</p>
 <ul>
-<li>https://github.com/OpenRefine/OpenRefine/wiki/Reconcilable-Data-Sources</li>
+<li><a href="https://github.com/OpenRefine/OpenRefine/wiki/Reconcilable-Data-Sources">Reconcilable Data Sources</a></li>
 </ul>
 <p>Examples of OpenRefine uses:</p>
 <ul>
-<li>Identifying potential headings for Authority work using III Sierra, MS Excel and OpenRefine: http://epublications.marquette.edu/lib_fac/81/</li>
-<li>Data Munging Tools in Preparation for RDF: Catmandu and LODRefine by Christina Harlow: http://journal.code4lib.org/articles/11013</li>
-<li>Blog posts on using OpenRefine from Owen Stephens: http://www.meanboyfriend.com/overdue_ideas/tag/openrefine/?orderby=date&amp;order=ASC</li>
+<li><a href="http://epublications.marquette.edu/lib_fac/81/">Identifying potential headings for Authority work using III Sierra, MS Excel and OpenRefine</a></li>
+<li><a href="http://journal.code4lib.org/articles/11013">Data Munging Tools in Preparation for RDF: Catmandu and LODRefine</a> by Christina Harlow</li>
+<li><a href="http://www.meanboyfriend.com/overdue_ideas/tag/openrefine/?orderby=date&amp;order=ASC">Blog posts on using OpenRefine</a> from Owen Stephens</li>
 </ul>
 <p>Another dataset to play around with:</p>
 <ul>
-<li>http://www.thomaspadilla.org/data/dataprep/authors-people.csv</li>
+<li><a href="http://www.thomaspadilla.org/data/dataprep/authors-people.csv">Comics from the British Library</a> from Thomas Padilla</li>
 </ul>
 </section>
 <section id="licence" class="level2">
 <h2 class="anchored" data-anchor-id="licence">Licence</h2>
-<p>This lesson is based on a Library Carpentry lesson, available here: https://librarycarpentry.github.io/lc-open-refine/ It is also released under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution license</a>. The following is a human-readable summary of (and not a substitute for) the <a href="https://creativecommons.org/licenses/by/4.0/legalcode">full legal text of the CC BY 4.0 license</a>.</p>
-<p>You are free:</p>
-<ul>
-<li>to <strong>Share</strong> – copy and redistribute the material in any medium or format</li>
-<li>to <strong>Adapt</strong> – remix, transform, and build upon the material</li>
-</ul>
-<p>for any purpose, even commercially.</p>
-<p>Under the following terms:</p>
-<ul>
-<li><strong>Attribution</strong> – You must give appropriate credit (mentioning that your work is derived from work that is Copyright © Stéphane Guillou and, where practical, linking to https://gitlab.com/stragu/DSH), provide a <a href="https://creativecommons.org/licenses/by/4.0/">link to the license</a>, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.</li>
-</ul>
+<p>This lesson was originally based on a <a href="https://librarycarpentry.github.io/lc-open-refine/">Library Carpentry lesson</a> released under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution license</a> (CC BY 4.0). It has undergone substantial changes, as recorded in this website’s <a href="https://github.com/uqlibrary/technology-training/commits/master/">git repository’s history</a>.</p>
 
 
 </section>
