@@ -42,7 +42,7 @@ To load a text files or a corpus (i.e. a collection of texts):
 
 * Go to [Voyant Tools](https://voyant-tools.org/)
 * Click the "Open" button
-* Choose one of the two example corpora: Jane Austen's novels or Shakespeare's plays
+* Choose one of the sample corpora: Jane Austen's novels or Shakespeare's plays (these include several )
 * Click "OK"
 
 This will open the default Voyant Tools dashboard, which includes the following tools:
@@ -61,9 +61,7 @@ At any time, you can hover over the question mark to see a short **description o
 
 ![Hovering over the question mark reveals a tool's short help tooltip.](img/tool_help.png)
 
-You can also find extra options by clicking on the **options** button right next to the question mark. For example, you can change the stopword list used for all or some for the tools.
-
-> **Stopwords** are words that are removed before analysing the text. In English, it is common to include words like "the", "or", "and"... in the stopword list.
+You can also find extra options by clicking on the **options** button right next to the question mark. For example, you can change the stopword list used for all or some for the tools. **Stopwords** are words that are removed before analysing the text. In English, it is common to include words like "the", "or", "and"... in the stopword list. In the Options dialogue, you can pick a different list, edit the one currently used to add extra terms, or whitelist terms that are included in the current list.
 
 ### Summary
 
@@ -85,13 +83,15 @@ The **Reader** tool is not only about reading through the text. You can:
 * click on a word to see a distribution graph for the whole corpus
 * search for particular terms (click the question mark for a more advanced search syntax, e.g. `marri*` to include terms like "marriage" and "married")
 
-> Notice how clicking on a term changes the view in the Trends and Context tools?
+::: {.callout-note title="Tools are sometimes linked"}
+Notice how clicking on a term changes the view in the Trends and Context tools?
+:::
 
 ### Cirrus
 
 The **Cirrus** tool is a word cloud visualisation of the most common terms for the whole corpus.
 
-You cant change to a single document by using the "Scale" menu, and change the number of terms shown with the slider.
+You can change to a single document by using the "Scale" menu, and change the number of terms shown with the slider.
 
 By using the options button, you can change the look of the word cloud, including font and colours.
 
@@ -99,14 +99,13 @@ By using the options button, you can change the look of the word cloud, includin
 
 The **Trends** tool shows how relative term frequencies change between documents. If the documents are ordered chronologically, it can give an idea of a timeline of change in vocabulary.
 
-By default, it uses the 5 most common words, but you can change which words are represented by writing them in the search bar and separating them with commas. For example, use this search: `prejudic*, trust*, *respect*, pride|proud`
+By default, it uses the 5 most common words, but you can change which words are represented by writing them in the search bar and separating them with commas. For example, use this set of terms: `prejudice, trust, respect, pride`
 
-> In this syntax, `*` stands for "any number of characters", and `|` stands for "or".
+However, that set of terms does not catch related words, like "prejudicial" or "disrespectful". There are special characters that can help refining our search. Try using this syntax instead: `prejudic*, trust*, *respect*, pride|proud`. In this syntax, `*` stands for "any number of characters", and `|` stands for "or". Those special characters are documented in the help tooltip next to the field, as well as in the ["Search" documentation page](https://voyant-tools.org/docs/tutorial-search.html).
 
-You can turn words on and off by clicking on the legend, and change the look of the chart by using the "Display" menu. Hovering over parts of the chart will reveal more information, and clicking will update the view in the Reader and Contexts tools.
+On the graph, you can turn words on and off by clicking on the legend, and change the type and look of the chart by using the "Display" menu. Hovering over parts of the chart will reveal more information, and clicking will update the view in the Reader and Contexts tools.
 
 If you double-click on a part of a plot, you can also "drill down" to see the term frequencies *inside* the documents, by segmenting them (the number of segments can be changed in the tool's options).
-
 
 ### Context
 
@@ -158,13 +157,33 @@ You can upload several files at once, by either doing a multiple selection or ar
 
 You can decide to share:
 
-* A link to a single view (i.e. one tool)
+* A link to a single "view" (i.e. one tool)
 * A link to the whole dashboard
-* A static image (PNG or SVG)
+* A static image: PNG for a raster format, and SVG for a vector format
+
+Note however that, for dashboard links, not everything caries across. For example, stopwords and colour palettes do, but search terms used in the tools don't. The settings are part of the URL itself. See for example this link to a full dashboard:
+
+```
+https://voyant-tools.org/?corpus=austen&palette=Accent&stopList=keywords-3f7508420397b1b3e6dcf7a75292f100&panels=cirrus,reader,trends,summary,contexts
+```
+
+On the other hand, this link to a single view does carry tool-specific settings like search terms and chart type:
+
+```
+https://voyant-tools.org/?corpus=austen&palette=Set2&stopList=keywords-3f7508420397b1b3e6dcf7a75292f100&query=marri*&query=pride|proud&chartType=line&view=Trends
+```
 
 ## Resources
 
+Further Voyant Tools resources:
+
 * [Official Voyant Tools documentation](https://voyant-tools.org/docs/#!/guide/start), including guides and tool descriptions
+    * [All the tools on one page](https://voyant-tools.org/docs/tutorial-tools_.html)
+    * Learn about [Spyral](https://voyant-tools.org/docs/tutorial-notebook.html), the notebook programming environment that uses and extends Voyant Tools
 * _[Hermeneutica: Computer-Assisted Interpretation in the Humanities](https://search.library.uq.edu.au/permalink/f/tbms52/TN_cdi_askewsholts_vlebooks_9780262332071)_ (Rockwell and Sinclair, 2016), a book using Voyant Tools extensively
+* Contribute and report issues on the [GitHub repository](https://github.com/voyanttools/VoyantServer)
+
+Beyond Voyant Tools:
+
 * Many tutorials on analysing language and text with R on [LADAL](https://slcladal.github.io/)
 * Discover hundreds of other text analysis tools with [TAPoR](http://tapor.ca/home)
